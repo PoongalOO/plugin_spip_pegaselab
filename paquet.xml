@@ -1,0 +1,19 @@
+<paquet
+	prefix="pegaselab"
+	categorie="multimedia"
+	version="1.0.0"
+	etat="test"
+	compatibilite="[4.0.0;5.*]"
+	logo="images/pegaselab-xx.svg"
+	documentation="https://github.com/PoongalOO/plugin_spip_pegaselab"
+>
+	<nom>PégaseLab</nom>
+	<auteur>Poongaloo</auteur>
+	<licence lien="https://spdx.org/licenses/GPL-3.0-or-later.html">GPL-3.0-or-later</licence>
+
+	<pipeline nom="insert_head_css" inclure="pegaselab_pipelines.php" />
+	<pipeline nom="insert_head" inclure="pegaselab_pipelines.php" />
+	<pipeline nom="header_prive" inclure="pegaselab_pipelines.php" />
+
+	<menu nom="configurer_pegaselab" titre="pegaselab:titre_configurer" parent="menu_configuration" icone="images/pegaselab-xx.svg" />
+</paquet>

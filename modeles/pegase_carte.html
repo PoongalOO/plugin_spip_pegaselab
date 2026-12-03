@@ -1,0 +1,72 @@
+[(#REM)
+	Carte d'un parcours du catalogue PégaseLab, pour le modèle pegase.
+	Pour la personnaliser : copier ce fichier dans squelettes/modeles/pegase_carte.html et le modifier.
+	Contexte : code, jeu, mode et hauteur, voir modeles/pegase.html.
+	Données : la fiche du parcours au format v1 du portail, lue avec le filtre table_valeur, voir README.md.
+	Les textes de la fiche viennent du portail : toujours les passer par le filtre entites_html ou attribut_html,
+	et les adresses par le filtre pegaselab_lien.
+]#SET{fiche, #ENV{code}|pegaselab_fiche}
+<BOUCLE_carte(CONDITION){si #GET{fiche}|table_valeur{erreur}|non}>
+#SET{mode, #ENV{mode}|pegaselab_mode{#ENV{jeu}}}
+#SET{jouer, #GET{fiche}|table_valeur{code}|pegaselab_url_jouer}
+#SET{nom, #GET{fiche}|table_valeur{nom}}
+<div class="pegaselab-carte" data-pegaselab-carte[ style="(#VAL|pegaselab_style)"][ lang="(#GET{fiche}|table_valeur{langue}|attribut_html)"]>
+	<div class="pegaselab-carte__principal">
+		[(#VAL{image}|pegaselab_afficher|oui)
+		[<div class="pegaselab-carte__media">(#GET{fiche}|table_valeur{image}|pegaselab_image_locale|balise_img{'',pegaselab-carte__image})</div>]
+		]
+		<div class="pegaselab-carte__corps">
+			<p class="pegaselab-carte__type">[(#GET{fiche}|table_valeur{activite}|table_valeur{nom}|entites_html)]</p>
+			<p class="pegaselab-carte__titre">[(#GET{nom}|entites_html)]</p>
+			[(#VAL{niveaux}|pegaselab_afficher|oui)
+			[<p class="pegaselab-carte__niveaux"><span class="pegaselab-carte__libelle"><:pegaselab:niveaux:></span> (#GET{fiche}|table_valeur{niveaux}|pegaselab_libelles{niveau}|entites_html)</p>]
+			]
+			[(#VAL{auteur}|pegaselab_afficher|oui)
+			[<p class="pegaselab-carte__auteur"><span class="pegaselab-carte__libelle"><:pegaselab:auteur:></span> (#GET{fiche}|table_valeur{auteur}|entites_html)</p>]
+			]
+			[(#VAL{description}|pegaselab_afficher|oui)
+			[<p class="pegaselab-carte__description">(#GET{fiche}|table_valeur{description}|entites_html|couper{400})</p>]
+			]
+			[(#VAL{categories}|pegaselab_afficher|oui)
+			[<p class="pegaselab-carte__categories">(#GET{fiche}|table_valeur{categories}|pegaselab_libelles{categorie}|entites_html)</p>]
+			]
+
+			<div class="pegaselab-carte__actions">
+				[(#GET{mode}|oui)
+				<a class="pegaselab-bouton" href="[(#GET{jouer}|attribut_html)]" target="_blank" rel="noopener"
+					data-pegaselab-jouer="#GET{mode}" data-pegaselab-hauteur="[(#ENV{hauteur}|pegaselab_hauteur)]"
+					data-pegaselab-titre="[(#GET{nom}|attribut_html)]"
+					data-pegaselab-fermer="<:pegaselab:fermer_jeu|attribut_html:>">[(#GET{mode}|pegaselab_libelle_jouer)]</a>
+				]
+				[(#VAL{catalogue}|pegaselab_afficher|oui)
+				[<a class="pegaselab-lien" href="(#GET{fiche}|table_valeur{liens}|table_valeur{catalogue}|pegaselab_lien|attribut_html)" target="_blank" rel="noopener"><:pegaselab:voir_catalogue:></a>]
+				]
+			</div>
+
+			[(#VAL{qrcode}|pegaselab_afficher|oui)
+			[<details class="pegaselab-carte__qrcode">
+				<summary><:pegaselab:ouvrir_pegaselab:></summary>
+				<p><:pegaselab:explication_qrcode:></p>
+				<img src="(#GET{fiche}|table_valeur{liens}|table_valeur{qrcode}|pegaselab_lien|attribut_html)" alt="<:pegaselab:qrcode_alt|attribut_html:>" width="180" height="210" loading="lazy" />
+			</details>]
+			]
+
+			<p class="pegaselab-carte__pied">
+				[(#VAL{licence}|pegaselab_afficher|oui)
+				[<span class="pegaselab-carte__licence">(#GET{fiche}|table_valeur{licence}|table_valeur{libelle}|entites_html)</span>]
+				]
+				<span class="pegaselab-carte__code"><:pegaselab:code:> [(#GET{fiche}|table_valeur{code}|entites_html)]</span>
+			</p>
+		</div>
+	</div>
+	[(#GET{mode}|=={onglet}|non)<div class="pegaselab-carte__jeu" data-pegaselab-zone hidden></div>]
+</div>
+</BOUCLE_carte>
+[(#EVAL{test_espace_prive()}|oui)
+<div class="pegaselab-indisponible pegaselab-indisponible--detail">
+	<strong><:pegaselab:indisponible_redacteur{code=#ENV{code}}:></strong><br />
+	[(#GET{fiche}|table_valeur{erreur}|pegaselab_message)]
+</div>
+]
+[(#EVAL{test_espace_prive()}|non)<div class="pegaselab-indisponible"><:pegaselab:indisponible:></div>]
+<//B_carte>

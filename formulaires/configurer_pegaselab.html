@@ -1,0 +1,83 @@
+<div class="formulaire_spip formulaire_configurer formulaire_configurer_#FORM" id="formulaire_configurer_#FORM">
+	<h3 class="titrem">[(#CHEMIN{images/pegaselab-xx.svg}|balise_img{'',cadre-icone})]<:pegaselab:titre_configurer:></h3>
+
+	[<div class="reponse_formulaire reponse_formulaire_ok" role="status">(#ENV*{message_ok})</div>]
+	[<div class="reponse_formulaire reponse_formulaire_erreur" role="alert">(#ENV*{message_erreur})</div>]
+
+	<form action="#ENV{action}#formulaire_configurer_#FORM" method="post"><div>
+		#ACTION_FORMULAIRE
+
+		<p class="explication"><:pegaselab:explication_configurer:></p>
+
+		<fieldset>
+			<legend><:pegaselab:legende_portail:></legend>
+			<div class="editer-groupe">
+				<div class="editer editer_portail[ (#ENV**{erreurs}|table_valeur{portail}|oui)erreur]">
+					<label for="pegaselab_portail"><:pegaselab:label_portail:></label>
+					[<span class="erreur_message">(#ENV**{erreurs}|table_valeur{portail})</span>]
+					<p class="explication"><:pegaselab:explication_portail:></p>
+					<input type="url" class="text" name="portail" id="pegaselab_portail" value="[(#ENV{portail})]" placeholder="https://pegaselab.org" />
+				</div>
+			</div>
+		</fieldset>
+
+		<fieldset>
+			<legend><:pegaselab:legende_jeu:></legend>
+			<div class="editer-groupe">
+				<div class="editer editer_mode">
+					<label><:pegaselab:label_mode:></label>
+					<p class="explication"><:pegaselab:explication_mode:></p>
+					<BOUCLE_modes(DATA){source tableau, #LISTE{article,pleinecran,onglet}}>
+					<div class="choix">
+						<input type="radio" class="radio" name="mode" id="pegaselab_mode_#VALEUR" value="#VALEUR"[ (#ENV{mode}|sinon{article}|=={#VALEUR}|oui)checked="checked"] />
+						<label for="pegaselab_mode_#VALEUR">[(#VAL{pegaselab:mode_}|concat{#VALEUR}|_T)]</label>
+					</div>
+					</BOUCLE_modes>
+				</div>
+				<div class="editer editer_hauteur[ (#ENV**{erreurs}|table_valeur{hauteur}|oui)erreur]">
+					<label for="pegaselab_hauteur"><:pegaselab:label_hauteur:></label>
+					[<span class="erreur_message">(#ENV**{erreurs}|table_valeur{hauteur})</span>]
+					<p class="explication"><:pegaselab:explication_hauteur:></p>
+					<input type="number" class="text" name="hauteur" id="pegaselab_hauteur" min="300" max="2000" step="10" value="[(#ENV{hauteur}|sinon{600})]" />
+				</div>
+			</div>
+		</fieldset>
+
+		<fieldset>
+			<legend><:pegaselab:legende_apparence:></legend>
+			<div class="editer-groupe">
+				<div class="editer editer_couleur[ (#ENV**{erreurs}|table_valeur{couleur}|oui)erreur]">
+					<label for="pegaselab_couleur"><:pegaselab:label_couleur:></label>
+					[<span class="erreur_message">(#ENV**{erreurs}|table_valeur{couleur})</span>]
+					<input type="color" name="couleur" id="pegaselab_couleur" value="[(#ENV{couleur}|sinon{#0086a1})]" />
+				</div>
+				<div class="editer editer_couleur_texte[ (#ENV**{erreurs}|table_valeur{couleur_texte}|oui)erreur]">
+					<label for="pegaselab_couleur_texte"><:pegaselab:label_couleur_texte:></label>
+					[<span class="erreur_message">(#ENV**{erreurs}|table_valeur{couleur_texte})</span>]
+					<input type="color" name="couleur_texte" id="pegaselab_couleur_texte" value="[(#ENV{couleur_texte}|sinon{#ffffff})]" />
+				</div>
+				<div class="editer editer_arrondi[ (#ENV**{erreurs}|table_valeur{arrondi}|oui)erreur]">
+					<label for="pegaselab_arrondi"><:pegaselab:label_arrondi:></label>
+					[<span class="erreur_message">(#ENV**{erreurs}|table_valeur{arrondi})</span>]
+					<input type="number" class="text" name="arrondi" id="pegaselab_arrondi" min="0" max="40" value="[(#ENV{arrondi}|sinon{12})]" />
+				</div>
+				<div class="editer editer_affichage">
+					<label><:pegaselab:label_affichage:></label>
+					<p class="explication"><:pegaselab:explication_affichage:></p>
+					[(#REM) case décochée : le champ caché envoie « non », que la case cochée remplace par « oui » ]
+					<BOUCLE_elements(DATA){source tableau, #LISTE{image,description,auteur,niveaux,categories,licence,qrcode,catalogue}}>
+					<div class="choix">
+						<input type="hidden" name="#VALEUR" value="non" />
+						<input type="checkbox" class="checkbox" name="#VALEUR" id="pegaselab_#VALEUR" value="oui"[ (#ENV{#VALEUR}|sinon{oui}|=={oui}|oui)checked="checked"] />
+						<label for="pegaselab_#VALEUR">[(#VAL{pegaselab:afficher_}|concat{#VALEUR}|_T)]</label>
+					</div>
+					</BOUCLE_elements>
+				</div>
+			</div>
+		</fieldset>
+
+		<p class="explication"><:pegaselab:explication_surcharge:></p>
+
+		<p class="boutons"><input class="btn submit" type="submit" name="ok" value="<:bouton_enregistrer:>" /></p>
+	</div></form>
+</div>
