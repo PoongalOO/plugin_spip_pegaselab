@@ -15,6 +15,9 @@ return $GLOBALS[$GLOBALS['idx_lang']] = [
 	'afficher_qrcode' => 'QR code pour ouvrir le parcours dans PégaseLab',
 	'auteur' => 'Auteur :',
 
+	// B
+	'barre_inserer' => 'Insérer un parcours PégaseLab',
+
 	// C
 	'code' => 'Code',
 
@@ -70,6 +73,22 @@ return $GLOBALS[$GLOBALS['idx_lang']] = [
 
 	// Q
 	'qrcode_alt' => 'QR code du parcours pour l’application PégaseLab',
+
+	// R
+	'recherche_aucun' => 'Aucun parcours du catalogue ne correspond à cette recherche.',
+	'recherche_auteur' => 'Auteur :',
+	'recherche_chargement' => 'Recherche en cours…',
+	'recherche_chercher' => 'Chercher',
+	'recherche_erreur' => 'Le catalogue PégaseLab ne répond pas pour l’instant. Réessayez dans un moment.',
+	'recherche_fermer' => 'Fermer',
+	'recherche_inserer' => 'Insérer',
+	'recherche_niveaux' => 'Niveaux :',
+	'recherche_placeholder' => 'Nom, auteur, mot-clé ou code du parcours',
+	'recherche_plus' => 'Plus de parcours',
+	'recherche_resultat' => '1 parcours trouvé',
+	'recherche_resultats' => '@nb@ parcours trouvés',
+	'recherche_titre' => 'Insérer un parcours du catalogue PégaseLab',
+	'recherche_voir_catalogue' => 'Voir au catalogue',
 
 	// T
 	'titre_configurer' => 'PégaseLab',

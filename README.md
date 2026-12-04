@@ -29,6 +29,11 @@ Dans le texte d'un article, écrire le modèle avec le code du parcours, celui q
 | `<pegase\|code=27xwn\|mode=onglet>` | Le jeu s'ouvre dans un nouvel onglet |
 | `<pegase\|code=27xwn\|hauteur=700>` | Hauteur de départ du jeu, en pixels (de 300 à 2000) |
 
+**Trouver le code d'un parcours :**
+- dans la barre d'outils du texte (Porte-plume), le bouton **PégaseLab** ouvre une recherche dans le catalogue. Le
+  bouton « Insérer » d'un résultat ajoute le modèle dans le texte, à la position du curseur ;
+- sur la fiche du catalogue PégaseLab, le bouton « Intégrer » donne le modèle à copier.
+
 **Seuls les parcours publiés au catalogue PégaseLab peuvent être intégrés.** Un parcours inconnu ou retiré du
 catalogue n'est pas affiché :
 - les visiteurs voient « Ce parcours n'est pas disponible pour l'instant » ;
@@ -126,6 +131,10 @@ qu'envoie le jeu. Sans script, ce lien ouvre simplement le jeu dans un nouvel on
   - `_PEGASELAB_CACHE_ABSENT` : durée de cache d'un parcours absent du catalogue (300 par défaut).
 
 ## Pour les développeurs
+
+La recherche de l'espace privé passe par le serveur du site : `spip.php?action=pegaselab_rechercher&q=…&page=…`
+renvoie du JSON, réservé aux personnes qui ont accès à l'espace privé. Elle interroge
+`<portail>/api/integration/v1/parcours?q=…`.
 
 Le contrat du portail (fiche JSON, page de jeu `/integrer/{code}`, message de hauteur `pegaselab:hauteur`) est décrit
 dans `docs/INTEGRATION-API.md`, dans le dépôt de PégaseLab.

@@ -13,6 +13,9 @@ return $GLOBALS[$GLOBALS['idx_lang']] = [
 	'afficher_qrcode' => 'QR code to open the trail in PégaseLab',
 	'auteur' => 'Author:',
 
+	// B
+	'barre_inserer' => 'Insert a PégaseLab trail',
+
 	// C
 	'categorie_1' => 'French',
 	'categorie_2' => 'Literature',
@@ -109,6 +112,22 @@ return $GLOBALS[$GLOBALS['idx_lang']] = [
 
 	// Q
 	'qrcode_alt' => 'QR code of the trail for the PégaseLab app',
+
+	// R
+	'recherche_aucun' => 'No trail in the catalogue matches this search.',
+	'recherche_auteur' => 'Author:',
+	'recherche_chargement' => 'Searching…',
+	'recherche_chercher' => 'Search',
+	'recherche_erreur' => 'The PégaseLab catalogue is not responding right now. Please try again in a moment.',
+	'recherche_fermer' => 'Close',
+	'recherche_inserer' => 'Insert',
+	'recherche_niveaux' => 'Levels:',
+	'recherche_placeholder' => 'Name, author, keyword or code of the trail',
+	'recherche_plus' => 'More trails',
+	'recherche_resultat' => '1 trail found',
+	'recherche_resultats' => '@nb@ trails found',
+	'recherche_titre' => 'Insert a trail from the PégaseLab catalogue',
+	'recherche_voir_catalogue' => 'See in the catalogue',
 
 	// T
 	'titre_configurer' => 'PégaseLab',

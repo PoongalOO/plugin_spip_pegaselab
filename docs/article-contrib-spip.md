@@ -4,7 +4,7 @@
 permet à vos visiteurs d'y jouer sans quitter votre site.** Un raccourci suffit : `<pegase|code=27xwn>`.
 
 - **Plugin :** PégaseLab, préfixe `pegaselab`
-- **Version :** 1.0.0, en test
+- **Version :** 1.1.0, en test
 - **Compatibilité :** SPIP 4.0 à 5.x, PHP 7.4 à 8.4
 - **Licence :** GPL 3
 - **Auteur :** Poongaloo
@@ -49,14 +49,19 @@ Le plugin s'installe comme tous les plugins SPIP :
 2. Activer **PégaseLab** dans **Configuration > Gestion des plugins**.
 3. C'est tout : les réglages par défaut conviennent pour la plupart des sites.
 
-Il ne demande aucun autre plugin.
+Il ne demande aucun autre plugin. Le bouton de la barre d'outils utilise le Porte-plume, livré avec SPIP.
 
 ## Utilisation dans un article
 
 ### Trouver le code d'un parcours
 
-Chaque parcours du catalogue a un **code** : quelques chiffres et lettres, par exemple `27xwn`. On le trouve sur la
-fiche du parcours dans le [catalogue PégaseLab](https://pegaselab.org/catalogue/), ou auprès de son auteur.
+Chaque parcours du catalogue a un **code** : quelques chiffres et lettres, par exemple `27xwn`. Deux façons de
+l'obtenir :
+- **Depuis l'article :** dans la barre d'outils du texte, le bouton **PégaseLab** ouvre une recherche dans le catalogue,
+  par nom, auteur, mot-clé ou code. Chaque résultat montre l'image, le type, l'auteur, les niveaux et la description du
+  parcours. Le bouton **« Insérer »** ajoute le raccourci dans le texte, à la position du curseur.
+- **Depuis le catalogue :** sur la fiche du parcours dans le [catalogue PégaseLab](https://pegaselab.org/catalogue/), le
+  bouton **« Intégrer »** donne le raccourci à copier.
 
 > **Seuls les parcours publiés au catalogue peuvent être intégrés.** Un parcours seulement « en ligne », sans être au
 > catalogue, ne s'affiche pas. C'est une règle de PégaseLab : la publication au catalogue est l'accord de l'auteur pour
@@ -234,8 +239,8 @@ Oui. Indiquez son adresse dans la configuration, si votre établissement dispose
 
 ## Feuille de route
 
-- **Dans l'espace privé :** un bouton dans la barre d'outils du Porte-plume, avec une recherche de parcours dans le
-  catalogue et un aperçu, pour insérer le raccourci sans connaître le code.
-- **Sur PégaseLab :** un bouton « Intégrer » sur la fiche du catalogue, qui donne le raccourci à copier.
+- **Fait en 1.1.0 :** le bouton PégaseLab de la barre d'outils, avec la recherche dans le catalogue ; le bouton
+  « Intégrer » sur la fiche du catalogue PégaseLab.
+- **Ensuite :** des plugins pour WordPress et Moodle, sur le même principe.
 
 Vos retours sont les bienvenus sur le [dépôt du plugin](https://github.com/PoongalOO/plugin_spip_pegaselab).

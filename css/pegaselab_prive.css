@@ -1,0 +1,182 @@
+/*
+ * Plugin PégaseLab : fenêtre de recherche dans le catalogue (bouton PégaseLab de la barre d'outils, espace privé)
+ */
+.pegaselab-recherche {
+	box-sizing: border-box;
+	width: min(720px, calc(100vw - 2em));
+	max-height: calc(100vh - 2em);
+	padding: 1.25em 1.5em 1.5em;
+	border: 0;
+	border-radius: 12px;
+	background: #fff;
+	color: #222;
+	box-shadow: 0 20px 48px rgba(0, 0, 0, .25);
+	font-size: 1rem;
+	line-height: 1.45;
+}
+
+.pegaselab-recherche::backdrop {
+	background: rgba(0, 0, 0, .45);
+}
+
+.pegaselab-recherche__entete {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1em;
+	margin-bottom: .75em;
+}
+
+.pegaselab-recherche__titre {
+	margin: 0;
+	font-size: 1.25em;
+	line-height: 1.3;
+}
+
+.pegaselab-recherche__fermer {
+	flex: none;
+	width: 2em;
+	height: 2em;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: #555;
+	font-size: 1.4em;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.pegaselab-recherche__fermer:hover,
+.pegaselab-recherche__fermer:focus-visible {
+	background: #eee;
+}
+
+.pegaselab-recherche__formulaire {
+	display: flex;
+	gap: .5em;
+}
+
+.pegaselab-recherche__champ {
+	flex: 1;
+	min-width: 0;
+	padding: .55em .75em;
+	border: 1px solid #bbb;
+	border-radius: 6px;
+	font: inherit;
+}
+
+.pegaselab-recherche__chercher,
+.pegaselab-recherche__inserer,
+.pegaselab-recherche__plus {
+	padding: .5em 1em;
+	border: 1px solid #0086a1;
+	border-radius: 6px;
+	background: #0086a1;
+	color: #fff;
+	font: inherit;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.pegaselab-recherche__chercher:hover,
+.pegaselab-recherche__inserer:hover {
+	border-color: #006b80;
+	background: #006b80;
+}
+
+.pegaselab-recherche__plus {
+	display: block;
+	margin: 1em auto 0;
+	background: #fff;
+	color: #006b80;
+}
+
+.pegaselab-recherche__plus[hidden] {
+	display: none;
+}
+
+.pegaselab-recherche__statut {
+	margin: .75em 0;
+	color: #555;
+}
+
+.pegaselab-recherche__liste {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pegaselab-recherche__parcours {
+	display: flex;
+	gap: 1em;
+	padding: 1em 0;
+	border-top: 1px solid #e3e3e3;
+}
+
+.pegaselab-recherche__media {
+	flex: none;
+	width: 96px;
+	height: 96px;
+	overflow: hidden;
+	border-radius: 8px;
+	background: #e6f3f6;
+}
+
+.pegaselab-recherche__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.pegaselab-recherche__corps {
+	flex: 1;
+	min-width: 0;
+}
+
+.pegaselab-recherche__corps p {
+	margin: 0 0 .25em;
+}
+
+.pegaselab-recherche__type {
+	color: #006b80;
+	font-size: .85em;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: .03em;
+}
+
+.pegaselab-recherche__nom {
+	font-size: 1.1em;
+	font-weight: bold;
+}
+
+.pegaselab-recherche__details,
+.pegaselab-recherche__description {
+	color: #555;
+	font-size: .9em;
+}
+
+.pegaselab-recherche__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5em 1em;
+	margin-top: .5em;
+}
+
+.pegaselab-recherche__modele {
+	color: #555;
+	font-size: .85em;
+}
+
+.pegaselab-recherche__catalogue {
+	font-size: .9em;
+}
+
+/* icône du bouton de la barre d'outils, à la taille des autres */
+.markItUp .outil_pegaselab > a > em {
+	background-size: 16px 16px;
+	background-position: center;
+}

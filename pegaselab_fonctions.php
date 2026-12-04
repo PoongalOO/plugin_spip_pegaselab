@@ -325,3 +325,38 @@ function pegaselab_message($erreur) {
 function pegaselab_libelle_jouer($mode) {
 	return _T((string) $mode === 'onglet' ? 'pegaselab:jouer_onglet' : 'pegaselab:jouer');
 }
+
+/**
+ * Recherche dans le catalogue du portail (GET <portail>/api/integration/v1/parcours?q=…, lot 2), pour la fenêtre de
+ * recherche de l'espace privé. Pas de cache : seuls les rédacteurs s'en servent, et le portail garde la réponse
+ * cinq minutes.
+ *
+ * @param string $q mots cherchés
+ * @param int $page
+ * @return array{total: int, page: int, parPage: int, parcours: list<array<string, mixed>>}|array{erreur: string}
+ */
+function pegaselab_rechercher($q, $page = 1) {
+	$requete = http_build_query([
+		'q' => function_exists('mb_substr') ? mb_substr(trim((string) $q), 0, 200) : substr(trim((string) $q), 0, 200),
+		'page' => max(1, (int) $page),
+		'parPage' => 10,
+	]);
+	include_spip('inc/distant');
+	$reponse = recuperer_url(pegaselab_portail() . '/api/integration/v1/parcours?' . $requete, [
+		'taille_max' => 2000000,
+		'headers' => ['Accept' => 'application/json'],
+	]);
+	$resultat = is_array($reponse) && (int) ($reponse['status'] ?? 0) === 200 ? json_decode((string) $reponse['page'], true) : null;
+	if (!is_array($resultat) || (int) ($resultat['version'] ?? 0) !== 1 || !is_array($resultat['parcours'] ?? null)) {
+		spip_log('recherche illisible sur ' . pegaselab_portail(), 'pegaselab' . _LOG_ERREUR);
+
+		return ['erreur' => 'reseau'];
+	}
+
+	return [
+		'total' => (int) ($resultat['total'] ?? 0),
+		'page' => (int) ($resultat['page'] ?? 1),
+		'parPage' => (int) ($resultat['parPage'] ?? 10),
+		'parcours' => array_values(array_filter($resultat['parcours'], 'is_array')),
+	];
+}
