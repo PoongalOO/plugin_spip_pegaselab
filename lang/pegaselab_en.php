@@ -55,7 +55,7 @@ return $GLOBALS[$GLOBALS['idx_lang']] = [
 	'code' => 'Code',
 
 	// E
-	'erreur_absent' => 'This trail is not in the PégaseLab catalogue: unknown code, or trail removed from the catalogue. Only trails published in the catalogue can be embedded.',
+	'erreur_absent' => 'This trail cannot be embedded: unknown code, trail offline, or its author no longer allows embedding. An online trail can be embedded if it is in the PégaseLab catalogue, or if its author ticked “Intégration web” (web embedding) in the “Diffusion” tab.',
 	'erreur_arrondi' => 'Enter a number of pixels between 0 and 40.',
 	'erreur_code' => 'Invalid trail code: letters, digits, hyphen and underscore only, for example <code>&lt;pegase|code=27xwn&gt;</code>.',
 	'erreur_couleur' => 'Enter a colour in the #RRGGBB format.',
@@ -63,7 +63,7 @@ return $GLOBALS[$GLOBALS['idx_lang']] = [
 	'erreur_portail' => 'Enter the portal address, without a path: for example https://pegaselab.org.',
 	'erreur_reseau' => 'The PégaseLab portal is not responding right now. The card will appear as soon as it can be reached again.',
 	'explication_affichage' => 'Information shown on the card.',
-	'explication_configurer' => 'In an article, the <code>&lt;pegase|code=27xwn&gt;</code> model shows the card of a trail from the PégaseLab catalogue. Optional parameters: <code>jeu=non</code> (card only), <code>mode=article|pleinecran|onglet</code>, <code>hauteur=600</code>.',
+	'explication_configurer' => 'In an article, the <code>&lt;pegase|code=27xwn&gt;</code> model shows the card of a PégaseLab trail: a trail from the catalogue, or a trail whose author chose web embedding. Optional parameters: <code>jeu=non</code> (card only), <code>mode=article|pleinecran|onglet</code>, <code>hauteur=600</code>.',
 	'explication_hauteur' => 'Initial height of the game in the article, in pixels. It then adjusts to the game content.',
 	'explication_mode' => 'By default; an article can choose otherwise with <code>mode=…</code>.',
 	'explication_portail' => 'Leave empty for pegaselab.org.',

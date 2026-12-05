@@ -1,5 +1,5 @@
 /*
- * Plugin PégaseLab : jeu d'un parcours du catalogue dans l'article.
+ * Plugin PégaseLab : jeu d'un parcours PégaseLab dans l'article.
  *
  * Bouton [data-pegaselab-jouer] de la carte (modeles/pegase_carte.html) :
  * - article : l'iframe du jeu est créée au clic (le portail n'est contacté qu'à ce moment), sous la carte ; un second
