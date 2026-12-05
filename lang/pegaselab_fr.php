@@ -22,7 +22,7 @@ return $GLOBALS[$GLOBALS['idx_lang']] = [
 	'code' => 'Code',
 
 	// E
-	'erreur_absent' => 'Ce parcours n’est pas au catalogue PégaseLab : code inconnu, ou parcours retiré du catalogue. Seuls les parcours publiés au catalogue peuvent être intégrés.',
+	'erreur_absent' => 'Ce parcours ne peut pas être intégré : code inconnu, parcours hors ligne, ou son auteur ne propose plus de l’intégrer. Un parcours en ligne est intégrable s’il est au catalogue PégaseLab, ou si son auteur a coché « Intégration web » dans l’onglet Diffusion.',
 	'erreur_arrondi' => 'Indiquez un nombre de pixels entre 0 et 40.',
 	'erreur_code' => 'Code de parcours invalide : lettres, chiffres, tiret et souligné seulement, par exemple <code>&lt;pegase|code=27xwn&gt;</code>.',
 	'erreur_couleur' => 'Indiquez une couleur au format #RRGGBB.',
@@ -30,7 +30,7 @@ return $GLOBALS[$GLOBALS['idx_lang']] = [
 	'erreur_portail' => 'Indiquez l’adresse du portail, sans chemin : par exemple https://pegaselab.org.',
 	'erreur_reseau' => 'Le portail PégaseLab ne répond pas pour l’instant. La carte apparaîtra dès qu’il sera de nouveau joignable.',
 	'explication_affichage' => 'Informations montrées sur la carte.',
-	'explication_configurer' => 'Dans un article, le modèle <code>&lt;pegase|code=27xwn&gt;</code> affiche la carte d’un parcours du catalogue PégaseLab. Paramètres facultatifs : <code>jeu=non</code> (carte seule), <code>mode=article|pleinecran|onglet</code>, <code>hauteur=600</code>.',
+	'explication_configurer' => 'Dans un article, le modèle <code>&lt;pegase|code=27xwn&gt;</code> affiche la carte d’un parcours PégaseLab : un parcours du catalogue, ou un parcours dont l’auteur a choisi l’intégration web. Paramètres facultatifs : <code>jeu=non</code> (carte seule), <code>mode=article|pleinecran|onglet</code>, <code>hauteur=600</code>.',
 	'explication_hauteur' => 'Hauteur de départ du jeu dans l’article, en pixels. Elle s’ajuste ensuite au contenu du jeu.',
 	'explication_mode' => 'Par défaut ; un article peut choisir autrement avec <code>mode=…</code>.',
 	'explication_portail' => 'Laisser vide pour pegaselab.org.',

@@ -1,7 +1,8 @@
 # PégaseLab pour SPIP
 
-Ce plugin affiche, dans un article SPIP, la carte d'un parcours publié au catalogue
-[PégaseLab](https://pegaselab.org). Les visiteurs peuvent y jouer sans quitter le site.
+Ce plugin affiche, dans un article SPIP, la carte d'un parcours [PégaseLab](https://pegaselab.org) : un parcours
+publié au catalogue, ou un parcours dont l'auteur a choisi l'intégration web. Les visiteurs peuvent y jouer sans
+quitter le site.
 
 ```
 <pegase|code=27xwn>
@@ -18,7 +19,7 @@ Ce plugin affiche, dans un article SPIP, la carte d'un parcours publié au catal
 
 ## Utilisation
 
-Dans le texte d'un article, écrire le modèle avec le code du parcours, celui qu'affiche le catalogue PégaseLab.
+Dans le texte d'un article, écrire le modèle avec le code du parcours.
 
 | Modèle | Effet |
 | --- | --- |
@@ -32,10 +33,14 @@ Dans le texte d'un article, écrire le modèle avec le code du parcours, celui q
 **Trouver le code d'un parcours :**
 - dans la barre d'outils du texte (Porte-plume), le bouton **PégaseLab** ouvre une recherche dans le catalogue. Le
   bouton « Insérer » d'un résultat ajoute le modèle dans le texte, à la position du curseur ;
-- sur la fiche du catalogue PégaseLab, le bouton « Intégrer » donne le modèle à copier.
+- sur la fiche du catalogue PégaseLab, le bouton « Intégrer » donne le modèle à copier ;
+- pour un parcours qui n'est pas au catalogue, son auteur donne le modèle : il s'affiche dans l'onglet **Diffusion** de
+  l'éditeur, une fois la case **« Intégration web »** cochée.
 
-**Seuls les parcours publiés au catalogue PégaseLab peuvent être intégrés.** Un parcours inconnu ou retiré du
-catalogue n'est pas affiché :
+**Quels parcours peut-on intégrer ?** Un parcours en ligne, si son auteur l'a mis **au catalogue** ou a coché
+**« Intégration web »** dans l'onglet Diffusion : jeu de piste, escape game, ExpressLab, visite guidée, et les parcours
+des extensions qui le proposent (codes `ext-…`, comme Escape Place ou Diaporama). L'intégration est libre et gratuite.
+Un parcours inconnu, hors ligne, ou dont l'auteur ne propose plus l'intégration n'est pas affiché :
 - les visiteurs voient « Ce parcours n'est pas disponible pour l'instant » ;
 - dans l'espace privé, les rédacteurs voient aussi la raison.
 
@@ -49,7 +54,8 @@ Dans **Configuration > PégaseLab**, on règle :
 - l'adresse du portail ;
 - le mode de jeu par défaut et la hauteur du jeu ;
 - la couleur principale, la couleur du texte des boutons et l'arrondi des angles ;
-- les éléments affichés : image, description, auteur, niveaux, disciplines, licence, QR code et lien vers le catalogue.
+- les éléments affichés : image, description, auteur, niveaux, disciplines, licence, QR code et lien vers le catalogue
+  (seulement pour un parcours au catalogue).
 
 ### 2. Les variables CSS
 
@@ -128,7 +134,7 @@ qu'envoie le jeu. Sans script, ce lien ouvre simplement le jeu dans un nouvel on
 - **Constantes à définir dans `config/mes_options.php`, si besoin :**
   - `_PEGASELAB_PORTAIL` : portail par défaut ;
   - `_PEGASELAB_CACHE` : durée de cache d'une fiche, en secondes (3600 par défaut) ;
-  - `_PEGASELAB_CACHE_ABSENT` : durée de cache d'un parcours absent du catalogue (300 par défaut).
+  - `_PEGASELAB_CACHE_ABSENT` : durée de cache d'un parcours absent, c'est-à-dire non intégrable (300 par défaut).
 
 ## Pour les développeurs
 

@@ -1,10 +1,10 @@
 # PégaseLab : intégrer des parcours pédagogiques dans vos articles
 
-**Le plugin PégaseLab affiche dans un article la carte d'un parcours du catalogue [PégaseLab](https://pegaselab.org), et
+**Le plugin PégaseLab affiche dans un article la carte d'un parcours [PégaseLab](https://pegaselab.org), et
 permet à vos visiteurs d'y jouer sans quitter votre site.** Un raccourci suffit : `<pegase|code=27xwn>`.
 
 - **Plugin :** PégaseLab, préfixe `pegaselab`
-- **Version :** 1.1.0, en test
+- **Version :** 1.1.1, en test
 - **Compatibilité :** SPIP 4.0 à 5.x, PHP 7.4 à 8.4
 - **Licence :** GPL 3
 - **Auteur :** Poongaloo
@@ -16,11 +16,12 @@ permet à vos visiteurs d'y jouer sans quitter votre site.** Un raccourci suffit
 
 [PégaseLab](https://pegaselab.org) est une plateforme de création de parcours pédagogiques et culturels : jeux de
 piste, escape games, visites guidées… Enseignants, médiateurs et associations y créent leurs parcours. Ils peuvent les
-publier dans un **catalogue public**, où chacun peut les retrouver.
+publier dans un **catalogue public**, où chacun peut les retrouver, ou seulement proposer de les **intégrer dans
+d'autres sites**.
 
 On joue à ces parcours dans un navigateur, ou dans l'application mobile PégaseLab, qui fonctionne aussi sans réseau.
 
-Ce plugin fait le lien entre ce catalogue et votre site SPIP. Il sert par exemple :
+Ce plugin fait le lien entre ces parcours et votre site SPIP. Il sert par exemple :
 - à un collège qui présente sur son site le jeu de piste créé par une classe ;
 - à un musée qui propose sa visite ludique dans la page d'une exposition ;
 - à une médiathèque qui rassemble les parcours de son territoire dans une rubrique.
@@ -33,7 +34,7 @@ Dans un article, le raccourci `<pegase|code=…>` affiche une **carte** du parco
 - son image, son type (jeu de piste, escape game…) et son titre ;
 - les niveaux scolaires, l'auteur, la description et les disciplines ;
 - un bouton **« Jouer »** ;
-- un lien **« Voir au catalogue »** ;
+- un lien **« Voir au catalogue »**, pour un parcours au catalogue ;
 - un **QR code** pour ajouter le parcours dans l'application PégaseLab ;
 - la licence de diffusion choisie par l'auteur, et le code du parcours.
 
@@ -55,17 +56,21 @@ Il ne demande aucun autre plugin. Le bouton de la barre d'outils utilise le Port
 
 ### Trouver le code d'un parcours
 
-Chaque parcours du catalogue a un **code** : quelques chiffres et lettres, par exemple `27xwn`. Deux façons de
+Chaque parcours a un **code** : quelques chiffres et lettres, par exemple `27xwn`. Deux façons de
 l'obtenir :
 - **Depuis l'article :** dans la barre d'outils du texte, le bouton **PégaseLab** ouvre une recherche dans le catalogue,
   par nom, auteur, mot-clé ou code. Chaque résultat montre l'image, le type, l'auteur, les niveaux et la description du
   parcours. Le bouton **« Insérer »** ajoute le raccourci dans le texte, à la position du curseur.
 - **Depuis le catalogue :** sur la fiche du parcours dans le [catalogue PégaseLab](https://pegaselab.org/catalogue/), le
   bouton **« Intégrer »** donne le raccourci à copier.
+- **Depuis l'auteur :** pour un parcours qui n'est pas au catalogue, l'auteur trouve le raccourci dans l'onglet
+  **Diffusion** de son éditeur, une fois la case **« Intégration web »** cochée. La recherche du bouton PégaseLab, elle,
+  ne montre que les parcours du catalogue.
 
-> **Seuls les parcours publiés au catalogue peuvent être intégrés.** Un parcours seulement « en ligne », sans être au
-> catalogue, ne s'affiche pas. C'est une règle de PégaseLab : la publication au catalogue est l'accord de l'auteur pour
-> que son parcours soit diffusé.
+> **Quels parcours peut-on intégrer ?** Un parcours en ligne, si son auteur l'a mis **au catalogue** ou a coché
+> **« Intégration web »** dans l'onglet Diffusion : c'est son accord pour que le parcours soit diffusé dans d'autres
+> sites. Jeux de piste, escape games, ExpressLab, visites guidées, et parcours des extensions qui le proposent (codes
+> `ext-…`, comme Escape Place ou Diaporama). L'intégration est libre et gratuite.
 
 ### Le raccourci
 
@@ -96,7 +101,7 @@ On peut placer plusieurs parcours dans le même article.
   n'est pas disponible pour l'instant ».
 - **Dans l'espace privé,** le rédacteur voit la raison :
   - **code invalide :** une faute de frappe dans le raccourci ;
-  - **parcours absent du catalogue :** code inconnu, ou parcours retiré du catalogue par son auteur ;
+  - **parcours non intégrable :** code inconnu, parcours hors ligne, ou son auteur ne propose plus de l'intégrer ;
   - **portail injoignable :** PégaseLab ne répond pas pour l'instant. La carte réapparaîtra d'elle-même.
 
 ## Configuration
@@ -199,7 +204,7 @@ Les durées de cache se règlent dans `config/mes_options.php` :
 
 ```php
 define('_PEGASELAB_CACHE', 3600);        // fiche d'un parcours, en secondes
-define('_PEGASELAB_CACHE_ABSENT', 300);  // parcours absent du catalogue, en secondes
+define('_PEGASELAB_CACHE_ABSENT', 300);  // parcours non intégrable, en secondes
 ```
 
 ## Accessibilité
@@ -218,14 +223,14 @@ que les disciplines et les niveaux scolaires, sont traduits.
 ## Questions fréquentes
 
 **Puis-je intégrer un parcours qui n'est pas au catalogue ?**
-Non. Seuls les parcours publiés au catalogue PégaseLab peuvent être intégrés. Demandez à l'auteur de le publier au
-catalogue.
+Oui, si son auteur a coché « Intégration web » dans l'onglet Diffusion de son parcours en ligne. Demandez-lui le
+raccourci : il s'affiche à cet endroit.
 
 **Le parcours a été modifié par son auteur : ma carte est-elle à jour ?**
 La fiche est relue au plus tard une heure après la modification, puis la carte se met à jour au prochain recalcul de
 la page. Le jeu, lui, est toujours la dernière version publiée.
 
-**Que se passe-t-il si l'auteur retire son parcours du catalogue ?**
+**Que se passe-t-il si l'auteur retire son parcours du catalogue, ou ne propose plus de l'intégrer ?**
 La carte est remplacée par « Ce parcours n’est pas disponible pour l’instant », au plus tard une heure après. Un jeu lancé depuis votre site affiche aussitôt
 « Ce parcours n'est plus disponible ».
 
@@ -241,6 +246,7 @@ Oui. Indiquez son adresse dans la configuration, si votre établissement dispose
 
 - **Fait en 1.1.0 :** le bouton PégaseLab de la barre d'outils, avec la recherche dans le catalogue ; le bouton
   « Intégrer » sur la fiche du catalogue PégaseLab.
-- **Ensuite :** des plugins pour WordPress et Moodle, sur le même principe.
+- **Fait en 1.1.1 :** les parcours hors catalogue dont l'auteur a choisi l'intégration web, et ceux des extensions.
+- **Sur le même principe :** le plugin PégaseLab pour WordPress et le filtre PégaseLab pour Moodle.
 
 Vos retours sont les bienvenus sur le [dépôt du plugin](https://github.com/PoongalOO/plugin_spip_pegaselab).

@@ -25,7 +25,7 @@ if (!defined('_PEGASELAB_CACHE')) {
 	define('_PEGASELAB_CACHE', 3600);
 }
 
-/** Durée de cache d'une réponse « parcours absent du catalogue », en secondes */
+/** Durée de cache d'une réponse « parcours absent » (non intégrable), en secondes */
 if (!defined('_PEGASELAB_CACHE_ABSENT')) {
 	define('_PEGASELAB_CACHE_ABSENT', 300);
 }
@@ -95,11 +95,12 @@ function pegaselab_code($code) {
 }
 
 /**
- * Fiche d'un parcours du catalogue, lue sur le portail ou dans le cache.
+ * Fiche d'un parcours intégrable (au catalogue ou en intégration web), lue sur le portail ou dans le cache.
  *
  * Renvoie la fiche (tableau du format v1), ou ['erreur' => code] :
  * - code : code de parcours invalide ;
- * - absent : le portail ne connaît pas ce parcours au catalogue (inconnu, ou retiré du catalogue) ;
+ * - absent : le portail ne connaît pas ce parcours comme intégrable (inconnu, hors ligne, ni au catalogue ni en
+ *   intégration web) ;
  * - reseau : portail injoignable ou réponse illisible, et aucune copie en cache.
  * Si le portail est injoignable, la dernière copie connue sert, même périmée.
  *
